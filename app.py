@@ -1,3 +1,19 @@
+# FIX_CV2_HEADLESS
+import os, subprocess, sys
+if os.environ.get("HOME") == "/home/adminuser":
+    try:
+        subprocess.run(
+            [sys.executable, "-m", "pip", "uninstall", "-y", "opencv-python", "opencv-contrib-python"],
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
+        )
+        subprocess.run(
+            [sys.executable, "-m", "pip", "install", "--force-reinstall", "--no-deps", "opencv-python-headless"],
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
+        )
+    except Exception:
+        pass
 """PAGE 1: Overview Dashboard matching the Group 1 FaceID AI mockup."""
 
 from __future__ import annotations
@@ -27,7 +43,7 @@ from presentation.theme import format_bytes, render_app_shell
 
 st.set_page_config(
     page_title="Overview | FaceID AI",
-    page_icon="Ã°Å¸ÂªÂª",
+    page_icon="ÃƒÂ°Ã…Â¸Ã‚ÂªÃ‚Âª",
     layout="wide",
     initial_sidebar_state="collapsed",
 )
@@ -61,8 +77,8 @@ def render_overview() -> None:
         chips = []
         for name in stats.identity_names:
             sid, fname = resolve_student_identity(name, roster)
-            lbl = f"{sid} Ã‚Â· {fname}" if sid else fname
-            chips.append(f'<span class="chip">Ã°Å¸â€˜Â¤ {lbl}</span>')
+            lbl = f"{sid} Ãƒâ€šÃ‚Â· {fname}" if sid else fname
+            chips.append(f'<span class="chip">ÃƒÂ°Ã…Â¸Ã¢â‚¬ËœÃ‚Â¤ {lbl}</span>')
         st.markdown(
             f'<div class="student-chip-grid">{"".join(chips)}</div>',
             unsafe_allow_html=True,
@@ -72,7 +88,7 @@ def render_overview() -> None:
         left, right = st.columns([1.28, 1.0])
 
         with left:
-            render_panel_header("Dataset Distribution by Group 1 Student", icon="Ã°Å¸â€œÅ ")
+            render_panel_header("Dataset Distribution by Group 1 Student", icon="ÃƒÂ°Ã…Â¸Ã¢â‚¬Å“Ã…Â ")
             if stats.per_identity_records:
                 df_id = pd.DataFrame(stats.per_identity_records)
                 fig, ax = plt.subplots(figsize=(7.2, 3.7))
@@ -96,7 +112,7 @@ def render_overview() -> None:
                     )
                 ax.set_ylabel("Supported Images", color=fg)
                 ax.set_title(
-                    f"{stats.total_images:,} images Ã‚Â· {stats.total_videos} video(s) Ã‚Â· {format_bytes(stats.total_size_bytes)}",
+                    f"{stats.total_images:,} images Ãƒâ€šÃ‚Â· {stats.total_videos} video(s) Ãƒâ€šÃ‚Â· {format_bytes(stats.total_size_bytes)}",
                     color=fg,
                     fontsize=10.5,
                     fontweight="bold",
@@ -129,7 +145,7 @@ def render_overview() -> None:
             display: flex; align-items: center; justify-content: center;
             font-size: 30px;
             animation: pulseGlow 2.2s infinite ease-in-out;
-        ">🧠</div>
+        ">ðŸ§ </div>
         <h4 style="margin: 0 0 6px 0; color: #f8fafc; font-weight: 600;">
             Cloud Inference Mode Active
         </h4>
@@ -138,9 +154,9 @@ def render_overview() -> None:
             Upload a photo or use the Live Camera tab to test identification.
         </p>
         <div style="display:flex; justify-content:center; gap:10px; flex-wrap:wrap; font-size:0.78rem;">
-            <span style="padding:4px 10px; border-radius:999px; background:rgba(16,185,129,0.18); color:#34d399; border:1px solid rgba(52,211,153,0.4);">● ArcFace 512-D Loaded</span>
-            <span style="padding:4px 10px; border-radius:999px; background:rgba(56,189,248,0.18); color:#38bdf8; border:1px solid rgba(56,189,248,0.4);">● SVM RBF Active</span>
-            <span style="padding:4px 10px; border-radius:999px; background:rgba(168,85,247,0.18); color:#c084fc; border:1px solid rgba(192,132,252,0.4);">● Ready for Live Demo</span>
+            <span style="padding:4px 10px; border-radius:999px; background:rgba(16,185,129,0.18); color:#34d399; border:1px solid rgba(52,211,153,0.4);">â— ArcFace 512-D Loaded</span>
+            <span style="padding:4px 10px; border-radius:999px; background:rgba(56,189,248,0.18); color:#38bdf8; border:1px solid rgba(56,189,248,0.4);">â— SVM RBF Active</span>
+            <span style="padding:4px 10px; border-radius:999px; background:rgba(168,85,247,0.18); color:#c084fc; border:1px solid rgba(192,132,252,0.4);">â— Ready for Live Demo</span>
         </div>
     </div>
     <style>
@@ -154,13 +170,13 @@ def render_overview() -> None:
 )
 
         with right:
-            render_panel_header("Active Model Summary", icon="Ã°Å¸Â§Â ")
+            render_panel_header("Active Model Summary", icon="ÃƒÂ°Ã…Â¸Ã‚Â§Ã‚Â ")
             if is_trained and meta:
                 clf_name = meta.classifier_type.upper().replace("_", " ")
                 st.markdown(
                     f'<div class="section-card">'
                     f'<div class="res-row"><span class="lbl">Backbone:</span> <b>Frozen ArcFace ({meta.embedding_model}, {meta.embedding_dim}-D)</b></div>'
-                    f'<div class="res-row"><span class="lbl">Trained Head:</span> <b>{clf_name}</b> Ã‚Â· <code>{meta.model_version}</code></div>'
+                    f'<div class="res-row"><span class="lbl">Trained Head:</span> <b>{clf_name}</b> Ãƒâ€šÃ‚Â· <code>{meta.model_version}</code></div>'
                     f'<div class="res-row"><span class="lbl">3-Way Split:</span> <b>{meta.train_samples}</b> train / <b>{meta.val_samples}</b> val / <b>{meta.test_samples}</b> test</div>'
                     f'<div class="res-row"><span class="lbl">Last Trained:</span> <b>{meta.trained_at}</b></div>'
                     f'</div>',

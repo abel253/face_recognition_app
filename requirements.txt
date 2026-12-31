@@ -1,4 +1,4 @@
-﻿# Compatible package versions for Python 3.11 on Windows
+# Compatible package versions for Python 3.11 on Windows
 numpy>=2.0.0,<2.5
 opencv-python-headless>=4.9.0,<5.0
 insightface>=0.7.3

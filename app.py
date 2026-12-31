@@ -3,20 +3,20 @@ from __future__ import annotations
 
 import os, subprocess, sys
 if os.environ.get("HOME") == "/home/adminuser":
- try:
- subprocess.run(
- [sys.executable, "-m", "pip", "uninstall", "-y", "opencv-python", "opencv-contrib-python"],
- stdout=subprocess.DEVNULL,
- stderr=subprocess.DEVNULL,
- )
- subprocess.run(
- [sys.executable, "-m", "pip", "install", "--force-reinstall", "--no-deps", "opencv-python-headless"],
- stdout=subprocess.DEVNULL,
- stderr=subprocess.DEVNULL,
- )
- except Exception:
- pass
-"""PAGE 1: Overview Dashboard matching the Group 1 FaceID AI mockup."""
+    try:
+        subprocess.run(
+        [sys.executable, "-m", "pip", "uninstall", "-y", "opencv-python", "opencv-contrib-python"],
+        stdout=subprocess.DEVNULL,
+        stderr=subprocess.DEVNULL,
+        )
+        subprocess.run(
+        [sys.executable, "-m", "pip", "install", "--force-reinstall", "--no-deps", "opencv-python-headless"],
+        stdout=subprocess.DEVNULL,
+        stderr=subprocess.DEVNULL,
+        )
+        except Exception:
+        pass
+        """PAGE 1: Overview Dashboard matching the Group 1 FaceID AI mockup."""
 
 
 

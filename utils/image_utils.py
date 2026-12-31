@@ -7,7 +7,13 @@ from io import BytesIO
 from pathlib import Path
 from typing import Optional
 
-import cv2
+try:
+    import cv2  # type: ignore
+except ImportError as exc:
+    cv2 = None
+    _CV2_IMPORT_ERROR = exc
+else:
+    _CV2_IMPORT_ERROR = None
 import numpy as np
 from PIL import Image, ImageOps
 

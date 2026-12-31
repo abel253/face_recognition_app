@@ -248,3 +248,22 @@ st.markdown(
     """,
     unsafe_allow_html=True,
 )
+
+
+st.markdown("""
+<style>
+/* IGNORE_MOJIBAKE_TEXT */
+[data-testid="stMarkdownContainer"] p,
+[data-testid="stMarkdownContainer"] h1,
+[data-testid="stMarkdownContainer"] h2,
+[data-testid="stMarkdownContainer"] h3,
+[data-testid="stMarkdownContainer"] span,
+[data-testid="stMarkdownContainer"] div {
+    unicode-bidi: isolate;
+}
+.mojibake-ignore,
+.cloud-mode-card .badge-row span:empty {
+    display: none !important;
+}
+</style>
+""", unsafe_allow_html=True)

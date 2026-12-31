@@ -1,0 +1,44 @@
+{
+  "abel": {
+    "NO": 1,
+    "Name": "Abel Shewangzaw",
+    "Id": "1600024",
+    "Group": "Group 1 Student"
+  },
+  "beyene": {
+    "NO": 2,
+    "Name": "Beyene Demeke",
+    "Id": "1602191",
+    "Group": "Group 1 Student"
+  },
+  "eyerus": {
+    "NO": 3,
+    "Name": "Eyerus Shibabew",
+    "Id": "1600506",
+    "Group": "Group 1 Student"
+  },
+  "fetenech": {
+    "NO": 4,
+    "Name": "Fetenech Worku",
+    "Id": "1600540",
+    "Group": "Group 1 Student"
+  },
+  "henok": {
+    "NO": 5,
+    "Name": "Henok Sfat",
+    "Id": "1600683",
+    "Group": "Group 1 Student"
+  },
+  "Tigist": {
+    "NO": 6,
+    "Name": "Tigist Assefa",
+    "Id": "1601187",
+    "Group": "Group 1 Student"
+  },
+  "yesuf": {
+    "NO": 7,
+    "Name": "Yesuf Hamid",
+    "Id": "1601333",
+    "Group": "Group 1 Student"
+  }
+}

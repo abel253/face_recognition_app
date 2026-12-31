@@ -1,0 +1,82 @@
+[
+  {
+    "model_version": "v20261228_031023",
+    "trained_at": "2026-12-28 03:10:23",
+    "num_classes": 7,
+    "class_names": [
+      "Tigist",
+      "abel",
+      "beyene",
+      "eyerus",
+      "fetenech",
+      "henok",
+      "yesuf"
+    ],
+    "classifier_type": "svm_rbf",
+    "clean_embeddings": 1206,
+    "test_accuracy": 1.0,
+    "test_f1_macro": 1.0,
+    "unknown_rejection_rate": 0.9959,
+    "threshold": 0.4
+  },
+  {
+    "model_version": "v20261228_035012",
+    "trained_at": "2026-12-28 03:50:12",
+    "num_classes": 7,
+    "class_names": [
+      "Tigist",
+      "abel",
+      "beyene",
+      "eyerus",
+      "fetenech",
+      "henok",
+      "yesuf"
+    ],
+    "classifier_type": "svm_rbf",
+    "clean_embeddings": 1206,
+    "test_accuracy": 1.0,
+    "test_f1_macro": 1.0,
+    "unknown_rejection_rate": 0.9959,
+    "threshold": 0.4
+  },
+  {
+    "model_version": "v20261228_035142",
+    "trained_at": "2026-12-28 03:51:42",
+    "num_classes": 7,
+    "class_names": [
+      "Tigist",
+      "abel",
+      "beyene",
+      "eyerus",
+      "fetenech",
+      "henok",
+      "yesuf"
+    ],
+    "classifier_type": "logistic_regression",
+    "clean_embeddings": 1206,
+    "test_accuracy": 1.0,
+    "test_f1_macro": 1.0,
+    "unknown_rejection_rate": 0.9959,
+    "threshold": 0.4
+  },
+  {
+    "model_version": "v20261228_043924",
+    "trained_at": "2026-12-28 04:39:24",
+    "num_classes": 7,
+    "class_names": [
+      "abel",
+      "beyene",
+      "eyerus",
+      "fetenech",
+      "henok",
+      "Tigist",
+      "yesuf"
+    ],
+    "classifier_type": "logistic_regression",
+    "clean_embeddings": 1206,
+    "test_accuracy": 1.0,
+    "test_f1_macro": 1.0,
+    "unknown_rejection_rate": 1.0,
+    "threshold": 0.43
+  }
+]

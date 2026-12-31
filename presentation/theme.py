@@ -858,3 +858,24 @@ def render_app_shell() -> str:
 
     _apply_matplotlib_palette(dark)
     return theme
+
+
+st.markdown('''<style>
+/* Fix Streamlit file_uploader button & dropzone contrast in Dark mode */
+[data-testid="stFileUploader"] section {
+    background-color: #111827 !important;
+    border: 1px dashed #38bdf8 !important;
+    color: #e2e8f0 !important;
+}
+[data-testid="stFileUploader"] section small,
+[data-testid="stFileUploader"] section span,
+[data-testid="stFileUploader"] section div {
+    color: #cbd5e1 !important;
+}
+[data-testid="stFileUploader"] button {
+    background-color: #1d6cf6 !important;
+    color: #ffffff !important;
+    border: 1px solid #3b82f6 !important;
+    opacity: 1 !important;
+}
+</style>''', unsafe_allow_html=True)

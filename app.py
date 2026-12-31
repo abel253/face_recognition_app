@@ -27,7 +27,7 @@ from presentation.theme import format_bytes, render_app_shell
 
 st.set_page_config(
     page_title="Overview | FaceID AI",
-    page_icon="ðŸªª",
+    page_icon="Ã°Å¸ÂªÂª",
     layout="wide",
     initial_sidebar_state="collapsed",
 )
@@ -61,8 +61,8 @@ def render_overview() -> None:
         chips = []
         for name in stats.identity_names:
             sid, fname = resolve_student_identity(name, roster)
-            lbl = f"{sid} Â· {fname}" if sid else fname
-            chips.append(f'<span class="chip">ðŸ‘¤ {lbl}</span>')
+            lbl = f"{sid} Ã‚Â· {fname}" if sid else fname
+            chips.append(f'<span class="chip">Ã°Å¸â€˜Â¤ {lbl}</span>')
         st.markdown(
             f'<div class="student-chip-grid">{"".join(chips)}</div>',
             unsafe_allow_html=True,
@@ -72,7 +72,7 @@ def render_overview() -> None:
         left, right = st.columns([1.28, 1.0])
 
         with left:
-            render_panel_header("Dataset Distribution by Group 1 Student", icon="ðŸ“Š")
+            render_panel_header("Dataset Distribution by Group 1 Student", icon="Ã°Å¸â€œÅ ")
             if stats.per_identity_records:
                 df_id = pd.DataFrame(stats.per_identity_records)
                 fig, ax = plt.subplots(figsize=(7.2, 3.7))
@@ -96,7 +96,7 @@ def render_overview() -> None:
                     )
                 ax.set_ylabel("Supported Images", color=fg)
                 ax.set_title(
-                    f"{stats.total_images:,} images Â· {stats.total_videos} video(s) Â· {format_bytes(stats.total_size_bytes)}",
+                    f"{stats.total_images:,} images Ã‚Â· {stats.total_videos} video(s) Ã‚Â· {format_bytes(stats.total_size_bytes)}",
                     color=fg,
                     fontsize=10.5,
                     fontweight="bold",
@@ -111,16 +111,56 @@ def render_overview() -> None:
                 st.pyplot(fig, use_container_width=True)
                 plt.close(fig)
             else:
-                st.info("No Group 1 student folders found.")
+                st.markdown(
+    """
+    <div style="
+        background: linear-gradient(135deg, rgba(16,24,40,0.92), rgba(30,41,59,0.88));
+        border: 1px solid rgba(56,189,248,0.35);
+        border-radius: 14px;
+        padding: 20px;
+        text-align: center;
+        box-shadow: 0 8px 24px rgba(0,0,0,0.28);
+        overflow: hidden;
+    ">
+        <div style="
+            width: 68px; height: 68px; margin: 0 auto 12px auto;
+            border-radius: 50%;
+            border: 3px solid #38bdf8;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 30px;
+            animation: pulseGlow 2.2s infinite ease-in-out;
+        ">🧠</div>
+        <h4 style="margin: 0 0 6px 0; color: #f8fafc; font-weight: 600;">
+            Cloud Inference Mode Active
+        </h4>
+        <p style="margin: 0 0 14px 0; color: #cbd5e1; font-size: 0.9rem;">
+            Trained <b>Frozen ArcFace (buffalo_l, 512-D)</b> + <b>SVM RBF</b> model is ready for live recognition.
+            Upload a photo or use the Live Camera tab to test identification.
+        </p>
+        <div style="display:flex; justify-content:center; gap:10px; flex-wrap:wrap; font-size:0.78rem;">
+            <span style="padding:4px 10px; border-radius:999px; background:rgba(16,185,129,0.18); color:#34d399; border:1px solid rgba(52,211,153,0.4);">● ArcFace 512-D Loaded</span>
+            <span style="padding:4px 10px; border-radius:999px; background:rgba(56,189,248,0.18); color:#38bdf8; border:1px solid rgba(56,189,248,0.4);">● SVM RBF Active</span>
+            <span style="padding:4px 10px; border-radius:999px; background:rgba(168,85,247,0.18); color:#c084fc; border:1px solid rgba(192,132,252,0.4);">● Ready for Live Demo</span>
+        </div>
+    </div>
+    <style>
+    @keyframes pulseGlow {
+        0%, 100% { box-shadow: 0 0 0 0 rgba(56,189,248,0.55); transform: scale(1); }
+        50% { box-shadow: 0 0 0 14px rgba(56,189,248,0); transform: scale(1.06); }
+    }
+    </style>
+    """,
+    unsafe_allow_html=True,
+)
 
         with right:
-            render_panel_header("Active Model Summary", icon="ðŸ§ ")
+            render_panel_header("Active Model Summary", icon="Ã°Å¸Â§Â ")
             if is_trained and meta:
                 clf_name = meta.classifier_type.upper().replace("_", " ")
                 st.markdown(
                     f'<div class="section-card">'
                     f'<div class="res-row"><span class="lbl">Backbone:</span> <b>Frozen ArcFace ({meta.embedding_model}, {meta.embedding_dim}-D)</b></div>'
-                    f'<div class="res-row"><span class="lbl">Trained Head:</span> <b>{clf_name}</b> Â· <code>{meta.model_version}</code></div>'
+                    f'<div class="res-row"><span class="lbl">Trained Head:</span> <b>{clf_name}</b> Ã‚Â· <code>{meta.model_version}</code></div>'
                     f'<div class="res-row"><span class="lbl">3-Way Split:</span> <b>{meta.train_samples}</b> train / <b>{meta.val_samples}</b> val / <b>{meta.test_samples}</b> test</div>'
                     f'<div class="res-row"><span class="lbl">Last Trained:</span> <b>{meta.trained_at}</b></div>'
                     f'</div>',

@@ -27,7 +27,7 @@ from presentation.theme import format_bytes, render_app_shell
 
 st.set_page_config(
     page_title="Overview | FaceID AI",
-    page_icon="🪪",
+    page_icon="ðŸªª",
     layout="wide",
     initial_sidebar_state="collapsed",
 )
@@ -61,8 +61,8 @@ def render_overview() -> None:
         chips = []
         for name in stats.identity_names:
             sid, fname = resolve_student_identity(name, roster)
-            lbl = f"{sid} · {fname}" if sid else fname
-            chips.append(f'<span class="chip">👤 {lbl}</span>')
+            lbl = f"{sid} Â· {fname}" if sid else fname
+            chips.append(f'<span class="chip">ðŸ‘¤ {lbl}</span>')
         st.markdown(
             f'<div class="student-chip-grid">{"".join(chips)}</div>',
             unsafe_allow_html=True,
@@ -72,7 +72,7 @@ def render_overview() -> None:
         left, right = st.columns([1.28, 1.0])
 
         with left:
-            render_panel_header("Dataset Distribution by Group 1 Student", icon="📊")
+            render_panel_header("Dataset Distribution by Group 1 Student", icon="ðŸ“Š")
             if stats.per_identity_records:
                 df_id = pd.DataFrame(stats.per_identity_records)
                 fig, ax = plt.subplots(figsize=(7.2, 3.7))
@@ -96,7 +96,7 @@ def render_overview() -> None:
                     )
                 ax.set_ylabel("Supported Images", color=fg)
                 ax.set_title(
-                    f"{stats.total_images:,} images · {stats.total_videos} video(s) · {format_bytes(stats.total_size_bytes)}",
+                    f"{stats.total_images:,} images Â· {stats.total_videos} video(s) Â· {format_bytes(stats.total_size_bytes)}",
                     color=fg,
                     fontsize=10.5,
                     fontweight="bold",
@@ -114,13 +114,13 @@ def render_overview() -> None:
                 st.info("No Group 1 student folders found.")
 
         with right:
-            render_panel_header("Active Model Summary", icon="🧠")
+            render_panel_header("Active Model Summary", icon="ðŸ§ ")
             if is_trained and meta:
                 clf_name = meta.classifier_type.upper().replace("_", " ")
                 st.markdown(
                     f'<div class="section-card">'
                     f'<div class="res-row"><span class="lbl">Backbone:</span> <b>Frozen ArcFace ({meta.embedding_model}, {meta.embedding_dim}-D)</b></div>'
-                    f'<div class="res-row"><span class="lbl">Trained Head:</span> <b>{clf_name}</b> · <code>{meta.model_version}</code></div>'
+                    f'<div class="res-row"><span class="lbl">Trained Head:</span> <b>{clf_name}</b> Â· <code>{meta.model_version}</code></div>'
                     f'<div class="res-row"><span class="lbl">3-Way Split:</span> <b>{meta.train_samples}</b> train / <b>{meta.val_samples}</b> val / <b>{meta.test_samples}</b> test</div>'
                     f'<div class="res-row"><span class="lbl">Last Trained:</span> <b>{meta.trained_at}</b></div>'
                     f'</div>',
@@ -175,3 +175,18 @@ def render_active_view() -> None:
 
 render_app_shell()
 render_active_view()
+
+st.markdown(
+    """
+    <style>
+    /* HIDE_STREAMLIT_CHROME */
+    [data-testid="stToolbar"] {display: none !important;}
+    [data-testid="stDecoration"] {display: none !important;}
+    [data-testid="stStatusWidget"] {display: none !important;}
+    .stDeployButton {display: none !important;}
+    #MainMenu {visibility: hidden !important;}
+    footer {visibility: hidden !important;}
+    </style>
+    """,
+    unsafe_allow_html=True,
+)
